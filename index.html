@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apresentação Corporativa - Contele Teams</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --blue-primary: #2563EB;
+            --blue-primary-hover: #1D4ED8;
+            --blue-secondary: #0F172A;
+            --bg-page: #F8FAFC;
+            --sidebar-width: 280px;
+            --text-dark: #1E293B;
+            --text-gray: #475569;
+            --card-border: #E2E8F0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+        }
+
+        /* Sidebar - Logo Branco e Menu Escuro Otimizado */
+        #sidebar {
+            width: var(--sidebar-width);
+            height: 100%;
+            background: linear-gradient(180deg, #0F172A 0%, #1E293B 100%);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 25px rgba(0,0,0,0.15);
+            z-index: 1000;
+        }
+
+        .sidebar-logo-container {
+            background-color: #ffffff;
+            padding: 22px 16px;
+            text-align: center;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .logo-sidebar { width: 155px; display: block; margin: 0 auto; }
+
+        .sidebar-menu {
+            flex: 1;
+            padding: 10px 14px;
+            overflow-y: auto;
+        }
+
+        .index-list { list-style: none; margin-bottom: 20px; }
+
+        .index-item {
+            padding: 7px 12px; /* Reduzido levemente para evitar scroll */
+            margin-bottom: 2px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px; /* Reduzido de 15px para 14px */
+            font-weight: 500;
+            transition: all 0.2s ease;
+            color: #CBD5E1;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            white-space: nowrap;
+        }
+
+        .index-item:hover { background-color: rgba(255,255,255,0.08); color: white; transform: translateX(4px); }
+        .index-item.active-nav { background-color: var(--blue-primary); color: white; font-weight: 600; }
+
+        /* Botão Exportar PDF na Sidebar */
+        .export-btn-container {
+            padding: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: auto;
+        }
+
+        .btn-export-pdf {
+            width: 100%;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-export-pdf:hover {
+            background: #E20000;
+            border-color: #E20000;
+            transform: translateY(-2px);
+        }
+
+        /* Área de Slides */
+        #presentation-container {
+            flex: 1;
+            height: 100%;
+            position: relative;
+            background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            padding: 40px 60px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            background: rgba(248, 250, 252, 0.94);
+            backdrop-filter: blur(4px);
+        }
+
+        .slide.active { opacity: 1; visibility: visible; }
+
+        /* Capa */
+        .slide-cover { justify-content: center; align-items: center; text-align: center; background: linear-gradient(135deg, #ffffff 0%, #EFF6FF 100%); }
+        .logo-cover { width: 420px; margin-bottom: 25px; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.05)); }
+        .slide-cover h1 { font-size: 56px; font-weight: 800; color: var(--blue-secondary); margin-bottom: 10px; }
+        .slide-cover p { font-size: 24px; color: var(--text-gray); }
+
+        /* Grid de Layout Base */
+        .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; flex: 1; align-items: center; margin-top: 20px; width: 100%; }
+
+        /* Card de Texto Centralizado */
+        .detail-card-updated {
+            background: white; padding: 40px; border-radius: 24px; border: 1px solid var(--card-border);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.04); display: flex; flex-direction: column; 
+            gap: 20px; text-align: center;
+        }
+
+        /* Títulos com Degradê */
+        .detail-card-updated h2 { 
+            font-size: 34px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 15px; 
+            background: linear-gradient(90deg, #2563EB 0%, #0F172A 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; color: transparent;
+        }
+        
+        .detail-card-updated h2 i {
+            -webkit-text-fill-color: initial;
+        }
+
+        .detail-card-updated p { font-size: 18px; color: var(--text-gray); line-height: 1.6; }
+        .detail-card-updated h4 { font-size: 19px; color: var(--blue-primary); font-weight: 600; margin-top: -10px; }
+
+        /* Checklists Centralizados */
+        .feature-cards-list { list-style: none; display: flex; flex-direction: column; gap: 10px; align-items: center; width: 100%; }
+        .feature-cards-list li {
+            background: #F8FAFC; padding: 14px 20px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center; gap: 12px;
+            font-size: 16px; font-weight: 500; color: var(--blue-secondary);
+            border: 1px solid #E2E8F0; width: 100%;
+        }
+        .feature-cards-list li i { color: #10B981; font-size: 18px; }
+
+        /* Estilo das Imagens de Sistema Padrão */
+        .detail-visual-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .detail-visual-col > img {
+            width: auto;
+            max-width: 100%;
+            height: auto;
+            max-height: 55vh; 
+            object-fit: contain;
+            filter: drop-shadow(0 15px 35px rgba(0,0,0,0.1));
+            border-radius: 12px;
+        }
+
+        /* --- MOLDURAS --- */
+        .image-wrapper {
+            border: 5px solid #E2E8F0; 
+            border-radius: 15px;       
+            overflow: hidden;          
+            background-color: white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            display: inline-block; 
+            max-width: 100%;
+        }
+
+        .image-wrapper img {
+            display: block;
+            width: auto !important;
+            height: auto !important;
+            max-width: 150% !important;
+            max-height: 75vh !important; 
+            object-fit: contain !important;
+            border-radius: 0 !important; 
+            filter: none !important;     
+            transition: transform 0.3s ease;
+        }
+
+        /* Visão Geral: Ampliado +10% */
+        .wrapper-overview img { transform: scale(1.0); }
+
+        /* Resultados Reais: Ampliado +10% */
+        .wrapper-results img {
+            max-height: 70vh !important; 
+            mix-blend-mode: multiply;
+            transform: scale(1.0); 
+        }
+
+        /* Informações do CEO */
+        .ceo-info {
+            text-align: center;
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .ceo-info .name { font-weight: 800; color: var(--blue-secondary); font-size: 20px; }
+        .ceo-info .title { font-size: 14px; color: var(--text-gray); max-width: 400px; line-height: 1.4; }
+
+        /* Botões */
+        .video-btn {
+            display: inline-flex; align-items: center; gap: 10px; background-color: var(--blue-primary); color: white;
+            padding: 14px 30px; border-radius: 12px; font-weight: 700; font-size: 16px; text-decoration: none;
+            margin-top: 20px; transition: 0.2s; box-shadow: 0 8px 15px rgba(37, 99, 235, 0.2);
+        }
+        .video-btn:hover { background-color: var(--blue-primary-hover); transform: translateY(-2px); }
+
+        .btn-youtube { background-color: #FF0000; margin-top: 10px; padding: 10px 20px; font-size: 14px; }
+        .btn-youtube:hover { background-color: #CC0000; }
+
+        .store-badges { display: flex; gap: 15px; margin-top: 20px; }
+        .store-badges img { height: 45px; }
+
+        /* Controles */
+        .controls { position: absolute; bottom: 30px; right: 60px; display: flex; gap: 15px; z-index: 100; }
+        .control-btn {
+            background-color: white; border: 1px solid var(--card-border); padding: 12px 24px;
+            border-radius: 50px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .control-btn:hover:not(:disabled) { background-color: var(--blue-primary); color: white; border-color: var(--blue-primary); }
+
+        .logo-mini { position: absolute; top: 30px; right: 60px; width: 130px; }
+        
+        .btn-cta {
+            background: #10B981; color: white; padding: 18px 50px; border-radius: 14px;
+            font-size: 24px; font-weight: 800; text-decoration: none; display: inline-block;
+            transition: 0.3s; box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        }
+        .btn-cta:hover { background: #059669; transform: translateY(-3px); }
+
+
+        /* =========================================================================
+           ESTILOS PARA IMPRESSÃO / EXPORTAÇÃO DE PDF
+           ========================================================================= */
+        @media print {
+            @page {
+                size: landscape;
+                margin: 0;
+            }
+
+            body {
+                overflow: visible !important;
+                background-color: var(--bg-page) !important;
+                -webkit-print-color-adjust: exact !important; 
+                print-color-adjust: exact !important;
+            }
+
+            #sidebar, .controls {
+                display: none !important;
+            }
+
+            #presentation-container {
+                display: block !important;
+                width: 100vw !important;
+                height: auto !important;
+                position: relative !important;
+            }
+
+            .slide {
+                position: relative !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+                width: 100vw !important;
+                height: 100vh !important;
+                page-break-after: always !important; 
+                break-after: page !important;
+                overflow: hidden !important;
+                background: var(--bg-page) !important; 
+                backdrop-filter: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="sidebar">
+        <div class="sidebar-logo-container">
+            <img src="https://i.ibb.co/YFRS0XGF/oie-transparent.png" class="logo-sidebar" alt="Contele Teams">
+        </div>
+        <div class="sidebar-menu">
+            <ul class="index-list">
+                <li class="index-item active-nav" onclick="goToSlide(0)">Início</li>
+                <li class="index-item" onclick="goToSlide(1)">Sobre a Contele</li>
+                <li class="index-item" onclick="goToSlide(2)">Visão Geral</li>
+                <li class="index-item" onclick="goToSlide(3)">Para Gestão e Equipe</li>
+                <li class="index-item" onclick="goToSlide(4)">Mapa de Equipe</li>
+                <li class="index-item" onclick="goToSlide(5)">Monitoramento</li>
+                <li class="index-item" onclick="goToSlide(6)">Agendar e Planejar</li>
+                <li class="index-item" onclick="goToSlide(7)">Agenda de Visitas</li>
+                <li class="index-item" onclick="goToSlide(8)">Planejamento Automático</li>
+                <li class="index-item" onclick="goToSlide(9)">Relatório de Visitas</li>
+                <li class="index-item" onclick="goToSlide(10)">Visitas no APP</li>
+                <li class="index-item" onclick="goToSlide(11)">Reembolso KM</li>
+                <li class="index-item" onclick="goToSlide(12)">Checklists</li>
+                <li class="index-item" onclick="goToSlide(13)">OS Digital</li>
+                <li class="index-item" onclick="goToSlide(14)">Produtos e Estoque</li>
+                <li class="index-item" onclick="goToSlide(15)">Controle de Chamados</li>
+                <li class="index-item" onclick="goToSlide(16)">Dashboard</li>
+                <li class="index-item" onclick="goToSlide(17)">Projetos sob Medida</li>
+                <li class="index-item" onclick="goToSlide(18)">Resultados Reais</li>
+                <li class="index-item" onclick="goToSlide(19)">Condições Únicas</li>
+            </ul>
+        </div>
+        
+        <div class="export-btn-container">
+            <button class="btn-export-pdf" onclick="window.print()">
+                <i class="fa-solid fa-file-pdf"></i> Exportar PDF
+            </button>
+        </div>
+    </div>
+
+    <div id="presentation-container">
+
+        <div class="slide slide-cover active">
+            <img src="https://i.ibb.co/YFRS0XGF/oie-transparent.png" class="logo-cover" alt="Contele Teams">
+            <h1>Aumente a produtividade da sua equipe</h1>
+            <p>Sistema para Gestão de Equipes Externas</p>
+        </div>
+
+        <div class="slide">
+            <img src="https://i.ibb.co/YFRS0XGF/oie-transparent.png" class="logo-mini">
+            <div class="detail-grid">
+                <div class="detail-card-updated">
+                    <h2><i class="fa-solid fa-building-columns"></i> Sobre a Contele</h2>
+                    <p>"A Contele é uma empresa de soluções tecnológicas para empresas.</p>
+                    <p>Com uma experiência de 23 anos, atualmente oferecemos tecnologia para mais de 1.500 clientes, contando com 15.000 dispositivos conectados no Brasil.</p>
+                    <p>Usamos os melhores serviços de tecnologia do mundo."</p>
+                    <img src="https://i.ibb.co/chSj2tw6/nova.png" style="max-width: 280px; margin: 15px auto 0; opacity: 0.8; filter: grayscale(1);">
+                </div>
+                <div class="detail-visual-col">
+                    <img src="https://i.ibb.co/YFywvp00/oie-transparent-39.png" style="max-width: 530px; border-radius: 0;">
+                    
+                    <div class="ceo-info">
+                        <p class="name">Eng. Leonardo Gazolli</p>
+                        <p class="title">CEO do Contele Teams e Especialista em Gestão de Equipes Externas</p>
+                        <a href="https://www.youtube.com/c/EngLeonardoGazolliEquipesExternas" target="_blank" class="video-btn btn-youtube">
+                            <i class="fa-brands fa-youtube"></i> Canal Leonardo Gazolli
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://i.ibb.co/YFRS0XGF/oie-transparent.png" class="logo-mini">
+            <div class="detail-grid">
+                <div class="detail-card-updated">
+                    <h2><i class="fa-solid fa-chart-pie"></i> Visão Geral</h2>
+                    <p>Com o Contele Teams, você tem todas as informações necessárias para fazer a gestão da sua equipe externa, aumentando em média 27% da sua produtividade.</p>
+                    <ul class="feature-cards-list">
+                        <li><i class="fa-solid fa-check"></i> Disciplina: Acompanhamento em tempo real da equipe externa</li>
+                        <li><i class="fa-solid fa-check"></i> Organização: Planejamento e roteirização automático das visitas</li>
+                        <li><i class="fa-solid fa-check"></i> Agilidade: Formulários e checklist que agilizam as visitas</li>
+                        <li><i class="fa-solid fa-check"></i> Transformação Digital: Ordem de serviço 100% digital</li>
+                        <li><i class="fa-solid fa-check"></i> Métricas de Resultados: Relatórios com indicadores da equipe externa</li>
+                    </ul>
+                </div>
+                <div class="detail-visual-col">
+                    <div class="image-wrapper wrapper-overview">
+                        <img src="https://i.ibb.co/FvHjm01/Inicial.png" alt="Visão Geral">
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=-sUJTiDmtwU" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> Assista ao vídeo</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://i.ibb.co/YFRS0XGF/oie-transparent.png" class="logo-mini">
+            <div class="detail-grid">
+                <div class="detail-card-updated">
+                    <h2><i class="fa-solid fa-mobile-screen-button"></i> Para Gestão e Equipe</h2>
+                    <h4>O Contele Teams é pensado tanto para o gestor, quanto para a equipe externa.</h4>
+                    <ul class="feature-cards-list">
+                        <li><i class="fa-solid fa-check"></i> Check-in e Check-out via GPS</li>
+                        <li><i class="fa-solid fa-check"></i> Formulários e fotos offline</li>
+                        <li><i class="fa-solid fa-check"></i> Melhor rota automática</li>
+                    </ul>
+                </div>
+                <div class="detail-visual-col">
+                    <img src="https://i.ibb.co/Q7htYgJN/App.png" style="max-width: 320px;">
+                    <div class="store-badges">
+                        <a href="https://play.google.com/store/apps/details?id=com.conteleTeamsPlatformMobile" target="_blank"><img src="https://logodownload.org/wp-content/uploads/2017/04/disponivel-google-play-badge.png"></a>
+                        <a href="https://apps.apple.com/br/app/contele-teams/id6670407261" target="_blank"><img src="https://www.gov.br/cnpq/pt-br/acesso-a-informacao/acoes-e-programas/servicos/app-store-selo.png"></a>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=CpFNMNTMhJ0" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> Assista ao vídeo</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://i.ibb.co/YFRS0XGF/oie-transparent.png" class="logo-mini">
+            <div class="detail-grid">
+                <div class="detail-card-updated">
+                    <h2><i class="fa-solid fa-map-location-dot"></i> Mapa de Equipe</h2>
+                    <ul class="feature-cards-list">
+                        <li><i class="fa-solid fa-check"></i> Posição online a cada 6 minutos;</li>
+                        <li><i class="fa-solid fa-check"></i> Visualização da rota planejada e rota realizada com mapa de calor;</li>
+                        <li><i class="fa-solid fa-check"></i> Agendamento de visitas e cadastro de locais;</li>
+                        <li><i class="fa-solid fa-check"></i> Filtro com trânsito online;</li>
+                        <li><i class="fa-solid fa-check"></i> Visualização da equipe no mapa pelo APP Gestor Contele.</li>
+                    </ul>
+                </div>
+                <div class="detail-visual-col"><img src="https://i.ibb.co/GQ0DcFHt/Mapa.png"></div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://i.ibb.co/YFRS0XGF/oie-transparent.png" class="logo-mini">
+            <div class="detail-grid">
+                <div class="detail-card-updated">
+                    <h2><i class="fa-solid fa-eye"></i> Monitoramento</h2>
+                    <ul class="feature-cards-list">
+                        <li><i class="fa-solid fa-check"></i> Endereços e locais que seu funcionário passou;</li>
+                        <li><i class="fa-solid fa-check"></i> Sinalização de ocorrências como: GPS desativado, aparelho ligado/desligado, falta de conexão com internet;</li>
+                        <li><i class="fa-solid fa-check"></i> Possibilidade de exportação em Excel dos dados do dia.</li>
+                    </ul>
+                </div>
+                <div class="detail-visual-col"><img src="https://i.ibb.co/vCRgXkzx/monitoramento.png"></div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://i.ibb.co/YFRS0XGF/oie-transparent.png" class="logo-mini">
+            <div class="detail-grid">
+                <div class="detail-card-updated">
+                    <h2><i class="fa-solid fa-calendar-check"></i> Agendar e Planejar</h2>
+                    <ul class="feature-cards-list">
+                        <li><i class="fa-solid fa-check"></i> Agenda de visitas da equipe com filtro (status da visita e categoria dos locais);</li>
+                        <li><i class="fa-solid fa-check"></i> Visão da agenda individual, parcial ou total da equipe;</li>
+                        <li><i class="fa-solid fa-check"></i> Visão mensal, semanal e diária da equipe;</li>
+                        <li><i class="fa-solid fa-check"></i> Reagende, duplique, edite ou exclua visitas.</li>
+                    </ul>
+                </div>
+                <div class="detail-visual-col"><img src="https://i.ibb.co/q2ykYbR/agenda.png"></div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://i.ibb.co/YFRS0XGF/oie-transparent.png" class="logo-mini">
+            <div class="detail-grid">
+                <div class="detail-card-updated">
+                    <h2><i class="fa-solid fa-route"></i> Agenda de Visitas</h2>
+                    <ul class="feature-cards-list">
+                        <li><i class="fa-solid fa-check"></i> Roteirização de visitas;</li>
+                        <li><i class="fa-solid fa-check"></i> Simulação do cálculo da rota e função Melhor Rota;</li>
+                        <li><i class="fa-solid fa-check"></i> Vínculo da visita com o número da OS personalizada;</li>
+                        <li><i class="fa-solid fa-check"></i> Função para repetição de visitas e rotas;</li>
+                        <li><i class="fa-solid fa-check"></i> Agendamento e roteirização pelo APP.</li>
+                    </ul>
+                </div>
+                <div class="detail-visual-col">
+                    <img src="https://i.ibb.co/21gkcFjV/Agendamento.png">
+                    <a href="https://www.youtube.com/watch?v=ktqc5FgpoCU&list=PLxKvpqb1IGPVvXeR0JljU0M00D" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> Assista ao vídeo</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://i.ibb.co/YFRS0XGF/oie-transparent.png" class="logo-mini">
+            <div class="detail-grid">
+                <div class="detail-card-updated">
+                    <h2><i class="fa-solid fa-wand-magic-sparkles"></i> Planejamento Automático</h2>
+                    <ul class="feature-cards-list">
+                        <li><i class="fa-solid fa-check"></i> Agende e roteirize visitas em massa para toda sua equipe externa em poucos cliques;</li>
+                        <li><i class="fa-solid fa-check"></i> Defina o raio (em km) de locais que precisam ser visitados;</li>
+                        <li><i class="fa-solid fa-check"></i> Defina a data inicial, a recorrência e quantas visitas precisam ser feitas por dia;</li>
+                        <li><i class="fa-solid fa-check"></i> Crie filtros por carteiras, categorias ou etiquetas.</li>
+                    </ul>
+                </div>
+                <div class="detail-visual-col">
+                    <img src="https://i.ibb.co/67GrN0Wx/planejamento.png">
+                    <a href="https://www.youtube.com/watch?v=rgxO0dfCsPg" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> Assista ao vídeo</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://i.ibb.co/YFRS0XGF/oie-transparent.png" class="logo-mini">
+            <div class="detail-grid">
+                <div class="detail-card-updated">
+                    <h2><i class="fa-solid fa-file-invoice"></i> Relatório de Visitas</h2>
+                    <ul class="feature-cards-list">
+                        <li><i class="fa-solid fa-check"></i> Acesso em tempo real a todas as visitas, com detalhes de cada uma;</li>
+                        <li><i class="fa-solid fa-check"></i> Filtro de diferentes formas: por período, categoria, usuário, formulário e muito mais;</li>
+                        <li><i class="fa-solid fa-check"></i> Ordem de serviço digital;</li>
+                        <li><i class="fa-solid fa-check"></i> Exportação em Excel e PDF;</li>
+                        <li><i class="fa-solid fa-check"></i> Acesso a OS pela WEB e APP.</li>
+                    </ul>
+                </div>
+                <div class="detail-visual-col">
+                    <img src="https://i.ibb.co/Zz4hjhs3/relatorio-visitas.png">
+                    <a href="https://www.youtube.com/watch?v=ktqc5FgpoCU" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> Assista ao vídeo</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://i.ibb.co/YFRS0XGF/oie-transparent.png" class="logo-mini">
+            <div class="detail-grid">
+                <div class="detail-card-updated">
+                    <h2><i class="fa-solid fa-signature"></i> Visitas no APP</h2>
+                    <ul class="feature-cards-list">
+                        <li><i class="fa-solid fa-check"></i> Registro de Check-in e Check-out;</li>
+                        <li><i class="fa-solid fa-check"></i> Tire fotos ou selecione da galeria;</li>
+                        <li><i class="fa-solid fa-check"></i> Preencha os dados do seu cliente e assina de forma digital;</li>
+                        <li><i class="fa-solid fa-check"></i> Utilize a Melhor Rota até a Visita.</li>
+                    </ul>
+                </div>
+                <div class="detail-visual-col">
+                    <img src="https://i.ibb.co/605VwS8H/Visitas-App.png" style="max-width: 320px;">
+                    <a href="https://www.youtube.com/watch?v=bo8qKNc1Z24" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> Assista ao vídeo</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://i.ibb.co/YFRS0XGF/oie-transparent.png" class="logo-mini">
+            <div class="detail-grid">
+                <div class="detail-card-updated">
+                    <h2><i class="fa-solid fa-money-bill-transfer"></i> Reembolso por KM e Avulso</h2>
+                    <ul class="feature-cards-list">
+                        <li><i class="fa-solid fa-check"></i> As visitas registradas no APP geram um relatório de reembolso por km rodado;</li>
+                        <li><i class="fa-solid fa-check"></i> O usuário também pode criar despesas avulsas;</li>
+                        <li><i class="fa-solid fa-check"></i> Relatórios automáticos, resumidos e detalhados, com o total de KM rodado;</li>
+                        <li><i class="fa-solid fa-check"></i> Exporte o relatório pronto para Excel e PDF.</li>
+                    </ul>
+                </div>
+                <div class="detail-visual-col">
+                    <img src="https://i.ibb.co/mF5HQ1fX/reembolso.png">
+                    <a href="https://www.youtube.com/watch?v=1cQloZuYvK8" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> Assista ao vídeo</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://i.ibb.co/YFRS0XGF/oie-transparent.png" class="logo-mini">
+            <div class="detail-grid">
+                <div class="detail-card-updated">
+                    <h2><i class="fa-solid fa-list-check"></i> Checklists</h2>
+                    <ul class="feature-cards-list">
+                        <li><i class="fa-solid fa-check"></i> Crie formulários que devem ser preenchidos na rua;</li>
+                        <li><i class="fa-solid fa-check"></i> Mais de 20 tipos de questões para tornar o seu formulário mais assertivo possível;</li>
+                        <li><i class="fa-solid fa-check"></i> Defina campos condicionais para tornar a visita mais eficiente, direcionando o funcionário para seções que precisam ser respondidas.</li>
+                        <li><i class="fa-solid fa-check"></i> Você pode distribuir os formulários por usuários ou por categorias de locais;</li>
+                        <li><i class="fa-solid fa-check"></i> Muito mais rápido e preciso que um papel.</li>
+                    </ul>
+                </div>
+                <div class="detail-visual-col">
+                    <img src="https://i.ibb.co/prkbFMHX/checklists.png">
+                    <a href="https://www.youtube.com/watch?v=6ky_gokOTm0" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> Assista ao vídeo</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://i.ibb.co/YFRS0XGF/oie-transparent.png" class="logo-mini">
+            <div class="detail-grid">
+                <div class="detail-card-updated">
+                    <h2><i class="fa-solid fa-file-signature"></i> Ordem de Serviço Digital</h2>
+                    <ul class="feature-cards-list">
+                        <li><i class="fa-solid fa-check"></i> Tenha uma visão de tudo que foi realizado na visita</li>
+                        <li><i class="fa-solid fa-check"></i> Envie a Ordem de Serviço diretamente para seu cliente</li>
+                        <li><i class="fa-solid fa-check"></i> Visão digital do que antes era papel</li>
+                    </ul>
+                </div>
+                <div class="detail-visual-col">
+                    <img src="https://i.ibb.co/Zz4hjhs3/relatorio-visitas.png">
+                    <a href="https://www.youtube.com/watch?v=vqrzKgxA_D0" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> Assista ao vídeo</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://i.ibb.co/YFRS0XGF/oie-transparent.png" class="logo-mini">
+            <div class="detail-grid">
+                <div class="detail-card-updated">
+                    <h2><i class="fa-solid fa-boxes-stacked"></i> Produtos e Estoque das Visitas</h2>
+                    <ul class="feature-cards-list">
+                        <li><i class="fa-solid fa-check"></i> Controle sobre o estoque da equipe externa;</li>
+                        <li><i class="fa-solid fa-check"></i> Cadastro de ferramentas e produtos, com sua quantidade, foto e características;</li>
+                        <li><i class="fa-solid fa-check"></i> Transfira produtos para sua equipe externa ter acesso pelo Contele Equipes;</li>
+                        <li><i class="fa-solid fa-check"></i> Facilite a transição de produtos, equipamentos e materiais por parte da equipe para um local cadastrado.</li>
+                    </ul>
+                </div>
+                <div class="detail-visual-col"><img src="https://i.ibb.co/fzqKG5FR/products.png"></div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://i.ibb.co/YFRS0XGF/oie-transparent.png" class="logo-mini">
+            <div class="detail-grid">
+                <div class="detail-card-updated">
+                    <h2><i class="fa-solid fa-headset"></i> Controle de Chamados</h2>
+                    <ul class="feature-cards-list">
+                        <li><i class="fa-solid fa-check"></i> Controle dos chamados de seus clientes;</li>
+                        <li><i class="fa-solid fa-check"></i> O cliente abre chamados por e-mail ou site.</li>
+                        <li><i class="fa-solid fa-check"></i> Crie visitas a partir de chamados;</li>
+                        <li><i class="fa-solid fa-check"></i> Crie SLAs para os chamados;</li>
+                        <li><i class="fa-solid fa-check"></i> Faça a medição da produtividade dos atendimentos</li>
+                    </ul>
+                </div>
+                <div class="detail-visual-col">
+                    <img src="https://i.ibb.co/d0fyWGCP/dashboard.png">
+                    <a href="https://www.youtube.com/watch?v=97CFfV44h-c" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> Assista ao vídeo</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://i.ibb.co/YFRS0XGF/oie-transparent.png" class="logo-mini">
+            <div class="detail-grid">
+                <div class="detail-card-updated">
+                    <h2><i class="fa-solid fa-chart-line"></i> Dashboard de Produtividade</h2>
+                    <ul class="feature-cards-list">
+                        <li><i class="fa-solid fa-check"></i> Ranking de produtividade com os usuários que mais completaram visitas;</li>
+                        <li><i class="fa-solid fa-check"></i> Duração média entre as visitas;</li>
+                        <li><i class="fa-solid fa-check"></i> Quantidade e % de visitas perdidas, atrasadas, realizadas e incompletas, além da duração média dessas visitas.</li>
+                    </ul>
+                </div>
+                <div class="detail-visual-col"><img src="https://i.ibb.co/d0fyWGCP/dashboard.png"></div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://i.ibb.co/YFRS0XGF/oie-transparent.png" class="logo-mini">
+            <div class="detail-grid">
+                <div class="detail-card-updated">
+                    <h2><i class="fa-solid fa-rocket"></i> Projetos sob medida</h2>
+                    <p>Independente das particularidades da sua operação externa, queremos te ajudar a alcançar o seu sucesso.</p>
+                    <p>Nossa equipe está preparada para te ouvir, e estudar a criação de projetos personalizados, como relatórios customizados, automações e integrações para a sua empresa.</p>
+                </div>
+                <div class="detail-visual-col">
+                    <img src="https://i.ibb.co/G35kL9m5/oie-transparent-40.png" style="max-width: 600px;"> 
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://i.ibb.co/YFRS0XGF/oie-transparent.png" class="logo-mini">
+            <div class="detail-grid">
+                <div class="detail-card-updated">
+                    <h2><i class="fa-solid fa-trophy"></i> Resultados reais</h2>
+                    <ul class="feature-cards-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Nos primeiros 90 dias, as empresas que utilizam o Contele Teams conseguem, em média, um aumento de 27% na realização das visitas.</li>
+                        <li><i class="fa-solid fa-circle-check"></i> A empresa Alfa Mare, reduziu 81% o percentual das visitas atrasadas, gerando mais confiança e credibilidade com os clientes.</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Logo nos primeiros meses no Contele Teams, a empresa Extratus Carioca reduziu em 42% os gastos com reembolso.</li>
+                    </ul>
+                </div>
+                <div class="detail-visual-col">
+                    <div class="image-wrapper wrapper-results">
+                        <img src="https://i.ibb.co/kVF7mtv6/resultados.png" alt="Resultados Reais">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide slide-cover">
+            <img src="https://i.ibb.co/YFRS0XGF/oie-transparent.png" class="logo-cover" style="width: 300px; margin-bottom: 20px;">
+            <h2 style="font-size: 32px; margin-bottom: 20px; background: linear-gradient(90deg, #2563EB 0%, #0F172A 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: transparent;">
+                <i class="fa-solid fa-star" style="-webkit-text-fill-color: initial;"></i> Condições únicas
+            </h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; width: 90%; margin-bottom: 20px;">
+                <div style="background: white; padding: 20px; border-radius: 12px; border: 1px solid #E2E8F0;">
+                    <i class="fa-solid fa-ban" style="font-size: 24px; color: var(--blue-primary);"></i>
+                    <h3 style="font-size: 14px; margin-top: 10px;">Sem taxas de implantação</h3>
+                </div>
+                <div style="background: white; padding: 20px; border-radius: 12px; border: 1px solid #E2E8F0;">
+                    <i class="fa-solid fa-handshake-slash" style="font-size: 24px; color: var(--blue-primary);"></i>
+                    <h3 style="font-size: 14px; margin-top: 10px;">Sem fidelidade ou multa</h3>
+                </div>
+                <div style="background: white; padding: 20px; border-radius: 12px; border: 1px solid #E2E8F0;">
+                    <i class="fa-solid fa-graduation-cap" style="font-size: 24px; color: var(--blue-primary);"></i>
+                    <h3 style="font-size: 14px; margin-top: 10px;">Treinamento gratuito</h3>
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <img src="https://i.ibb.co/q65RQK8/oie-transparent-41.png" style="max-width: 660px;"> 
+            </div>
+
+            <a href="https://conteleteams.com.br/" target="_blank" class="btn-cta">TESTAR GRÁTIS AGORA</a>
+        </div>
+
+        <div class="controls">
+            <button class="control-btn" id="prevBtn" onclick="prevSlide()"><i class="fa-solid fa-chevron-left"></i> Anterior</button>
+            <button class="control-btn" id="nextBtn" onclick="nextSlide()">Próximo <i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const navItems = document.querySelectorAll('.index-item');
+        const totalSlides = slides.length;
+
+        function updateUI() {
+            slides.forEach((slide, index) => slide.classList.toggle('active', index === currentSlide));
+            navItems.forEach((item, index) => item.classList.toggle('active-nav', index === currentSlide));
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function nextSlide() { if (currentSlide < totalSlides - 1) { currentSlide++; updateUI(); } }
+        function prevSlide() { if (currentSlide > 0) { currentSlide--; updateUI(); } }
+        function goToSlide(index) { currentSlide = index; updateUI(); }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'PageDown') nextSlide();
+            if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
+        });
+
+        updateUI();
+    </script>
+</body>
+</html>
